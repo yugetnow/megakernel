@@ -8,5 +8,20 @@ Detected on 2026-12-12:
 - Ubuntu 24.04 under WSL2
 - Python 3.12.3
 
-The project uses a repository-local `.venv` so that PyTorch, vLLM, and SGLang
-do not modify the system Python installation.
+The usable WSL runtime environment is `/root/megakernel-venv` so that large
+CUDA wheels stay on the native Linux filesystem instead of the slower `/mnt/c`
+mount. Activate it with:
+
+```bash
+source /root/megakernel-venv/bin/activate
+```
+
+Verified packages:
+
+- PyTorch 2.14.1+cu130
+- vLLM 0.35.0
+- SGLang 1.0.0
+
+All three import successfully and `torch.cuda.is_available()` is true for the
+RTX 4070 Laptop GPU. The repository-local `.venv` remains a lightweight build
+environment; use `/root/megakernel-venv` for framework experiments.
